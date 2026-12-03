@@ -12,6 +12,11 @@ repos:
       - id: debug-statements
       - id: mixed-line-ending
         args: [--fix=lf]
+  - repo: https://github.com/macisamuele/language-formatters-pre-commit-hooks
+    rev: v2.16.0
+    hooks:
+      - id: pretty-format-yaml
+        args: [--autofix, --indent, '2', --offset, '2', --preserve-quotes]
   - repo: https://github.com/adamchainz/django-upgrade
     rev: 1.33.0
     hooks:
@@ -26,6 +31,7 @@ repos:
     rev: v1.38.0
     hooks:
       - id: yamllint
+        args: [--strict]
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.17.6
     hooks:
@@ -40,11 +46,6 @@ repos:
     hooks:
       - id: check-hooks-apply
       - id: check-useless-excludes
-  - repo: https://github.com/macisamuele/language-formatters-pre-commit-hooks
-    rev: v2.16.0
-    hooks:
-      - id: pretty-format-yaml
-        args: [--autofix, --indent, "2"]
   - repo: https://github.com/biomejs/pre-commit
     rev: v2.6.9
     hooks:

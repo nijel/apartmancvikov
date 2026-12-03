@@ -1,4 +1,3 @@
-# biome-ignore-all format: YAML is formatted by pretty-format-yaml.
 x-app: &app
   image: ${APARTMANCVIKOV_IMAGE:-apartmancvikov:local}
   environment:
@@ -21,7 +20,7 @@ x-app: &app
     SMTP_PASSWORD: ${SMTP_PASSWORD:-}
     SMTP_FROM_EMAIL: ${SMTP_FROM_EMAIL:-}
   volumes:
-  - sqlite:/data
+    - sqlite:/data
 
 services:
   migrate:
@@ -37,7 +36,7 @@ services:
       migrate:
         condition: service_completed_successfully
     ports:
-    - 127.0.0.1:${APARTMANCVIKOV_PORT:-8000}:8000
+      - 127.0.0.1:${APARTMANCVIKOV_PORT:-8000}:8000
     restart: unless-stopped
 
 volumes:
