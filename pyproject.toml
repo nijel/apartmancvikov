@@ -17,7 +17,7 @@ test = [
 dependencies = [
   "caldav==3.7.0",
   "Django==5.2.20",
-  "granian==2.8.9",
+  "granian==2.8.10",
   "icalendar==7.3.2",
   "mysqlclient",
   "psycopg[binary]==3.3.9",
