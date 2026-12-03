@@ -28,7 +28,7 @@ ENV PATH=/opt/venv/bin:$PATH \
     PYTHONUNBUFFERED=1
 WORKDIR /app
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends curl libmariadb3 libpq5 tzdata \
+    && apt-get install -y --no-install-recommends curl libmariadb3 tzdata \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --system --gid 10001 django \
     && useradd --system --uid 10001 --gid django --no-create-home django \
