@@ -10,10 +10,10 @@ ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
     PYTHONDONTWRITEBYTECODE=1
 WORKDIR /app
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends build-essential default-libmysqlclient-dev gettext pkg-config tzdata \
+    && apt-get install -y --no-install-recommends gettext tzdata \
     && rm -rf /var/lib/apt/lists/*
 COPY pyproject.toml uv.lock ./
-RUN uv sync --locked --no-default-groups
+RUN uv sync --locked --no-default-groups --no-install-package mysqlclient
 COPY LICENSE manage.py ./
 COPY apartmancvikov/ apartmancvikov/
 RUN DJANGO_SECRET_KEY=asset-build-only python manage.py compilemessages \
@@ -28,7 +28,7 @@ ENV PATH=/opt/venv/bin:$PATH \
     PYTHONUNBUFFERED=1
 WORKDIR /app
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends curl libmariadb3 tzdata \
+    && apt-get install -y --no-install-recommends curl tzdata \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --system --gid 10001 django \
     && useradd --system --uid 10001 --gid django --no-create-home django \
