@@ -13,7 +13,7 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends gettext tzdata \
     && rm -rf /var/lib/apt/lists/*
 COPY pyproject.toml uv.lock ./
-RUN uv sync --locked --no-default-groups --no-install-package mysqlclient
+RUN uv sync --locked --no-default-groups
 COPY LICENSE manage.py ./
 COPY apartmancvikov/ apartmancvikov/
 RUN DJANGO_SECRET_KEY=asset-build-only python manage.py compilemessages \

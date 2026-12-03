@@ -15,9 +15,7 @@ uv run --no-sync python manage.py test
 uv run --no-sync python manage.py runserver
 ```
 
-Compiling translations requires GNU gettext. Building mysqlclient requires a C
-compiler, Python development headers, pkg-config, and MySQL client development
-libraries.
+Compiling translations requires GNU gettext.
 
 Run the pre-commit hooks with:
 
