@@ -1,6 +1,10 @@
-name: Test
+# biome-ignore-all format: YAML is formatted by pretty-format-yaml.
+name: Test and publish
 
 on: [push, pull_request]
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -8,40 +12,100 @@ jobs:
     strategy:
       matrix:
         python-version:
-          - "3.11"
-          - "3.12"
-          - "3.13"
-          - "3.14"
+        - '3.11'
+        - '3.12'
+        - '3.13'
+        - '3.14'
     name: Python ${{ matrix.python-version }}
 
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: ${{ matrix.python-version }}
-      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
-        with:
-          enable-cache: true
-          cache-suffix: ${{ matrix.python-version }}
-      - run: sudo apt-get update
-      - run: sudo apt-get install -y gettext
-      - name: Install dependencies
-        run: uv sync --locked --no-default-groups --group test
-      - name: Compile MO files
-        run: uv run --no-sync python manage.py compilemessages
-      - name: Check responsive image variants
-        run: uv run --no-sync python scripts/generate-images.py --check
-      - name: Collect static files
-        run: uv run --no-sync python manage.py collectstatic --noinput
-      - name: Django checks
-        run: uv run --no-sync python manage.py check
-      - name: Test with Django
-        run: uv run --no-sync coverage run manage.py test
-      - name: Coverage
-        run: |
-          uv run --no-sync coverage combine
-          uv run --no-sync coverage xml
-      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          name: Python ${{ matrix.python-version }}
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+      with:
+        python-version: ${{ matrix.python-version }}
+    - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e   # v10.4.1
+      with:
+        enable-cache: true
+        cache-suffix: ${{ matrix.python-version }}
+    - run: sudo apt-get update
+    - run: sudo apt-get install -y gettext
+    - name: Install dependencies
+      run: uv sync --locked --no-default-groups --group test
+    - name: Compile MO files
+      run: uv run --no-sync python manage.py compilemessages
+    - name: Check responsive image variants
+      run: uv run --no-sync python scripts/generate-images.py --check
+    - name: Collect static files
+      run: uv run --no-sync python manage.py collectstatic --noinput
+    - name: Django checks
+      run: uv run --no-sync python manage.py check
+    - name: Test with Django
+      run: uv run --no-sync coverage run manage.py test
+    - name: Coverage
+      run: |
+        uv run --no-sync coverage combine
+        uv run --no-sync coverage xml
+    - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5   # v7.1.1
+      with:
+        name: Python ${{ matrix.python-version }}
+
+  container:
+    needs: test
+    runs-on: ubuntu-26.04
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7
+      with:
+        persist-credentials: false
+    - name: Build deployment image
+      run: docker build --platform linux/amd64 --tag apartmancvikov:local .
+    - name: Check image contents
+      run: |
+        docker run --rm apartmancvikov:local sh -ec '
+          test "$(id -u)" = 10001
+          test -z "$(find /app -type f \( -name "*settings_local.py" -o -name "*local_settings.py" -o -name ".env*" \
+            -o -name "*.db" -o -name "*.db-*" -o -name "*.db.*" \
+            -o -name "*.sqlite" -o -name "*.sqlite-*" -o -name "*.sqlite.*" \
+            -o -name "*.sqlite3" -o -name "*.sqlite3-*" -o -name "*.sqlite3.*" \) -print -quit)"
+          test ! -e /app/.git
+          test ! -e /app/.aws
+          test ! -e /app/vylety
+        '
+    - name: Test SQLite
+      run: bash .github/scripts/container-smoke.sh sqlite3
+    - name: Test PostgreSQL
+      run: bash .github/scripts/container-smoke.sh postgresql
+    - name: Save tested image
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      run: docker save apartmancvikov:local | gzip -1 > image.tar.gz
+      shell: bash
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      with:
+        name: tested-image
+        path: image.tar.gz
+        if-no-files-found: error
+        retention-days: 7
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: container
+    runs-on: ubuntu-26.04
+    environment: ghcr-publish
+    permissions:
+      contents: read
+      packages: write
+    steps:
+    - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333   # v8
+      with:
+        name: tested-image
+    - name: Push tested image
+      env:
+        GHCR_TOKEN: ${{ github.token }}
+      shell: bash
+      run: |
+        image="ghcr.io/${GITHUB_REPOSITORY,,}:sha-$GITHUB_SHA"
+        docker load --input image.tar.gz
+        printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+        docker tag apartmancvikov:local "$image"
+        docker push "$image"

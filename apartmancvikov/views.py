@@ -45,6 +45,11 @@ from .weather import (
 logger = logging.getLogger(__name__)
 
 
+def health(_request):
+    """Report that Django can serve requests."""
+    return HttpResponse("ok\n", content_type="text/plain")
+
+
 def page_not_found(request, exception):
     """Render a localized 404 page without metadata for the missing URL."""
     return render(

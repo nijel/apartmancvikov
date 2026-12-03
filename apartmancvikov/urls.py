@@ -40,6 +40,7 @@ from .views import (
     TripsView,
     WeatherView,
     availability_ics,
+    health,
     llms_txt,
     page_not_found,
     robots_txt,
@@ -83,6 +84,7 @@ urlpatterns = i18n_patterns(  # ruff: ignore[collection-literal-concatenation]
         name="image_license",
     ),
 ) + [
+    path("healthz", health, name="health"),
     path("obsazenost.ics", availability_ics, name="availability_ics"),
     path("robots.txt", robots_txt, name="robots"),
     path("llms.txt", llms_txt, name="llms"),

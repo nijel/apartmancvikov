@@ -1,0 +1,36 @@
+# biome-ignore-all format: YAML is formatted by pretty-format-yaml.
+x-postgresql: &postgresql
+  APARTMANCVIKOV_DB_ENGINE: postgresql
+  APARTMANCVIKOV_DB_HOST: postgres
+  APARTMANCVIKOV_DB_PORT: '5432'
+  APARTMANCVIKOV_DB_NAME: apartmancvikov
+  APARTMANCVIKOV_DB_USER: apartmancvikov
+  APARTMANCVIKOV_DB_PASSWORD: ${APARTMANCVIKOV_DB_PASSWORD:?Set APARTMANCVIKOV_DB_PASSWORD}
+
+services:
+  postgres:
+    image: postgres:17@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
+    environment:
+      POSTGRES_DB: apartmancvikov
+      POSTGRES_USER: apartmancvikov
+      POSTGRES_PASSWORD: ${APARTMANCVIKOV_DB_PASSWORD:?Set APARTMANCVIKOV_DB_PASSWORD}
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, apartmancvikov, -d, apartmancvikov]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+    volumes:
+    - postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  migrate:
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment: *postgresql
+
+  web:
+    environment: *postgresql
+
+volumes:
+  postgres:

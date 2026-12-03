@@ -17,8 +17,10 @@ test = [
 dependencies = [
   "caldav==3.7.0",
   "Django==5.2.20",
+  "granian==2.8.9",
   "icalendar==7.3.2",
   "mysqlclient",
+  "psycopg==3.3.9",
   "qrcode==8.2",
   "weblate-fonts==2026.1"
 ]

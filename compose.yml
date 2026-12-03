@@ -1,0 +1,44 @@
+# biome-ignore-all format: YAML is formatted by pretty-format-yaml.
+x-app: &app
+  image: ${APARTMANCVIKOV_IMAGE:-apartmancvikov:local}
+  environment:
+    DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY}
+    DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-}
+    DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-}
+    APARTMANCVIKOV_HTTPS: ${APARTMANCVIKOV_HTTPS:-0}
+    APARTMANCVIKOV_DB_ENGINE: ${APARTMANCVIKOV_DB_ENGINE:-sqlite3}
+    APARTMANCVIKOV_DB_HOST: ${APARTMANCVIKOV_DB_HOST:-}
+    APARTMANCVIKOV_DB_PORT: ${APARTMANCVIKOV_DB_PORT:-5432}
+    APARTMANCVIKOV_DB_NAME: ${APARTMANCVIKOV_DB_NAME:-}
+    APARTMANCVIKOV_DB_USER: ${APARTMANCVIKOV_DB_USER:-}
+    APARTMANCVIKOV_DB_PASSWORD: ${APARTMANCVIKOV_DB_PASSWORD:-}
+    CALDAV_URL: ${CALDAV_URL:-}
+    CALDAV_USER: ${CALDAV_USER:-}
+    CALDAV_PASSWORD: ${CALDAV_PASSWORD:-}
+    SMTP_HOST: ${SMTP_HOST:-}
+    SMTP_PORT: ${SMTP_PORT:-587}
+    SMTP_USER: ${SMTP_USER:-}
+    SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+    SMTP_FROM_EMAIL: ${SMTP_FROM_EMAIL:-}
+  volumes:
+  - sqlite:/data
+
+services:
+  migrate:
+    <<: *app
+    build: .
+    command: [python, manage.py, migrate, --noinput]
+    healthcheck:
+      disable: true
+
+  web:
+    <<: *app
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+    - 127.0.0.1:${APARTMANCVIKOV_PORT:-8000}:8000
+    restart: unless-stopped
+
+volumes:
+  sqlite:
