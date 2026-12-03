@@ -25,7 +25,7 @@ dependencies = [
   "weblate-fonts==2026.1"
 ]
 name = "apartmancvikov"
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 version = "0"
 
 [tool.djlint]

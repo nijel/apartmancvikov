@@ -196,7 +196,7 @@ class SeoTest(TestCase):  # ruff: ignore[too-many-public-methods]
         self.assertNotIn("<iframe", html)
 
     def test_responsive_image_paths_accept_template_safe_strings(self):
-        """Django's quoted template arguments work with pathlib on Python 3.11."""
+        """Django's quoted template arguments produce the expected image path."""
         self.assertEqual(
             variant_path(mark_safe("foto/dum.jpg"), 800, "webp"),
             "responsive/foto/dum-800.webp",

@@ -4,7 +4,7 @@ Website for Apartman Cvikov
 
 ## Development
 
-Use Python 3.11 or newer and uv to install the locked dependencies, including
+Use Python 3.13 or newer and uv to install the locked dependencies, including
 the development tools:
 
 ```sh
@@ -29,7 +29,7 @@ Declare runtime dependencies in `project.dependencies` and development tools in
 `dependency-groups` in `pyproject.toml`. After changing dependencies, run `uv lock`
 and include both `pyproject.toml` and `uv.lock` in the change. To update a locked
 package within its declared constraints, use `uv lock --upgrade-package PACKAGE`.
-CI checks Python 3.11, 3.12, 3.13, and 3.14 and rejects an outdated lock file.
+CI checks Python 3.13 and 3.14 and rejects an outdated lock file.
 
 For a deployment without containers, install only runtime dependencies:
 
