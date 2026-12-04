@@ -39,4 +39,4 @@ USER django
 EXPOSE 8000
 HEALTHCHECK --interval=10s --timeout=5s --start-period=15s --retries=3 \
     CMD test "$(curl --noproxy '*' --fail --silent --show-error --max-time 3 --write-out '%{http_code}' http://127.0.0.1:8000/healthz)" = "$(printf 'ok\n200')"
-CMD ["granian", "--interface", "wsgi", "--host", "0.0.0.0", "--port", "8000", "--no-ws", "--access-log", "--static-path-route", "/static", "--static-path-mount", "/app/staticfiles", "apartmancvikov.wsgi:application"]
+CMD ["granian", "--interface", "wsgi", "--host", "0.0.0.0", "--port", "8000", "--no-ws", "--access-log", "--static-path-expires 2592000", "--static-path-route", "/static", "--static-path-mount", "/app/staticfiles", "apartmancvikov.wsgi:application"]
