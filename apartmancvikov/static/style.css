@@ -485,12 +485,6 @@ summary {
   justify-self: start;
 }
 
-.weather-updated {
-  color: var(--muted);
-  font-size: 0.95rem;
-  margin-bottom: 0;
-}
-
 .feature-split {
   align-items: start;
   display: grid;
@@ -802,7 +796,9 @@ summary {
   text-align: right;
 }
 
-.swimming-card {
+.swimming-card,
+.restaurant-card,
+.cycling-route {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -812,17 +808,22 @@ summary {
   scroll-margin-top: 1.5rem;
 }
 
-.swimming-card:target {
+.swimming-card:target,
+.restaurant-card:target,
+.cycling-route:target {
   border-color: var(--accent);
   box-shadow: 0 0 0 0.2rem rgb(139 45 38 / 12%);
 }
 
-.swimming-card h3 {
+.swimming-card h3,
+.restaurant-card h3 {
   font-size: 1.45rem;
   margin-bottom: 0.75rem;
 }
 
-.swimming-card > p {
+.swimming-card > p,
+.restaurant-card > p,
+.cycling-route__body > p {
   color: var(--muted);
 }
 
@@ -834,33 +835,45 @@ summary {
 }
 
 .swimming-facts dt,
-.swimming-facts dd {
+.swimming-facts dd,
+.restaurant-facts dt,
+.restaurant-facts dd {
   border-top: 1px solid var(--line);
   margin: 0;
   padding-block: 0.55rem;
 }
 
-.swimming-facts dt {
+.swimming-facts dt,
+.restaurant-facts dt {
   font-weight: 700;
 }
 
-.swimming-facts dd {
+.swimming-facts dd,
+.restaurant-facts dd {
   color: var(--muted);
   padding-left: 0.75rem;
 }
 
-.swimming-card__related {
+.swimming-card__related,
+.restaurant-card__related,
+.cycling-route__related {
   border-top: 1px solid var(--line);
   margin-bottom: 1rem;
   padding-top: 0.8rem;
 }
 
 .swimming-card__related strong,
-.swimming-card__related a {
+.swimming-card__related a,
+.restaurant-card__related strong,
+.restaurant-card__related a,
+.cycling-route__related strong,
+.cycling-route__related a {
   display: block;
 }
 
-.swimming-card__related strong {
+.swimming-card__related strong,
+.restaurant-card__related strong,
+.cycling-route__related strong {
   color: var(--accent);
   font-size: 0.78rem;
   letter-spacing: 0.08em;
@@ -868,22 +881,30 @@ summary {
   text-transform: uppercase;
 }
 
-.swimming-card__related a {
+.swimming-card__related a,
+.restaurant-card__related a,
+.cycling-route__related a {
   color: var(--ink);
   font-weight: 750;
 }
 
-.swimming-card__related p {
+.swimming-card__related p,
+.restaurant-card__related p,
+.cycling-route__related p {
   color: var(--muted);
   font-size: 0.9rem;
   margin: 0.35rem 0 0;
 }
 
-.swimming-card .text-link {
+.swimming-card .text-link,
+.restaurant-card .text-link,
+.cycling-route .button-row {
   margin-top: auto;
 }
 
-.swimming-page .callout {
+.swimming-page .callout,
+.restaurant-page .callout,
+.cycling-page .callout {
   margin-top: clamp(3rem, 7vw, 5rem);
 }
 
@@ -895,89 +916,11 @@ summary {
   font-size: clamp(2rem, 5vw, 3rem);
 }
 
-.restaurant-card {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  display: flex;
-  flex-direction: column;
-  padding: clamp(1.35rem, 3vw, 1.8rem);
-  scroll-margin-top: 1.5rem;
-}
-
-.restaurant-card:target {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 0.2rem rgb(139 45 38 / 12%);
-}
-
-.restaurant-card h3 {
-  font-size: 1.45rem;
-  margin-bottom: 0.75rem;
-}
-
-.restaurant-card > p {
-  color: var(--muted);
-}
-
 .restaurant-facts {
   display: grid;
   font-size: 0.92rem;
   grid-template-columns: minmax(5.5rem, 29%) 1fr;
   margin: 0 0 1rem;
-}
-
-.restaurant-facts dt,
-.restaurant-facts dd {
-  border-top: 1px solid var(--line);
-  margin: 0;
-  padding-block: 0.55rem;
-}
-
-.restaurant-facts dt {
-  font-weight: 700;
-}
-
-.restaurant-facts dd {
-  color: var(--muted);
-  padding-left: 0.75rem;
-}
-
-.restaurant-card__related {
-  border-top: 1px solid var(--line);
-  margin-bottom: 1rem;
-  padding-top: 0.8rem;
-}
-
-.restaurant-card__related strong,
-.restaurant-card__related a {
-  display: block;
-}
-
-.restaurant-card__related strong {
-  color: var(--accent);
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  margin-bottom: 0.35rem;
-  text-transform: uppercase;
-}
-
-.restaurant-card__related a {
-  color: var(--ink);
-  font-weight: 750;
-}
-
-.restaurant-card__related p {
-  color: var(--muted);
-  font-size: 0.9rem;
-  margin: 0.35rem 0 0;
-}
-
-.restaurant-card .text-link {
-  margin-top: auto;
-}
-
-.restaurant-page .callout {
-  margin-top: clamp(3rem, 7vw, 5rem);
 }
 
 .link-band {
@@ -1147,21 +1090,6 @@ summary {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.cycling-route {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  display: flex;
-  flex-direction: column;
-  padding: clamp(1.35rem, 3vw, 1.8rem);
-  scroll-margin-top: 1.5rem;
-}
-
-.cycling-route:target {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 0.2rem rgb(139 45 38 / 12%);
-}
-
 .cycling-route__map-frame {
   aspect-ratio: 700 / 378;
   border-radius: 0.5rem;
@@ -1202,10 +1130,6 @@ summary {
   margin-bottom: 0.65rem;
 }
 
-.cycling-route__body > p {
-  color: var(--muted);
-}
-
 .cycling-route__facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1235,46 +1159,8 @@ summary {
   margin: 0;
 }
 
-.cycling-route .button-row {
-  margin-top: auto;
-}
-
-.cycling-route__related {
-  border-top: 1px solid var(--line);
-  margin-bottom: 1rem;
-  padding-top: 0.8rem;
-}
-
-.cycling-route__related strong,
-.cycling-route__related a {
-  display: block;
-}
-
-.cycling-route__related strong {
-  color: var(--accent);
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  margin-bottom: 0.35rem;
-  text-transform: uppercase;
-}
-
-.cycling-route__related a {
-  color: var(--ink);
-  font-weight: 750;
-}
-
-.cycling-route__related p {
-  color: var(--muted);
-  font-size: 0.9rem;
-  margin: 0.35rem 0 0;
-}
-
 .cycling-route__related p + a {
   margin-top: 0.75rem;
-}
-
-.cycling-page .callout {
-  margin-top: clamp(3rem, 7vw, 5rem);
 }
 
 .related-trips {
@@ -1667,11 +1553,6 @@ table.booking abbr {
   color: #3c6f84;
 }
 
-.weather-symbol--thunderstorm,
-.weather-symbol--hail {
-  color: var(--accent);
-}
-
 .weather-table-wrap {
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -1720,13 +1601,11 @@ table.booking abbr {
 }
 
 .weather-table__period > th strong,
-.weather-table__period > th small,
-.weather-table__primary small {
+.weather-table__period > th small {
   display: block;
 }
 
-.weather-table__period > th small,
-.weather-table__primary small {
+.weather-table__period > th small {
   color: var(--muted);
   font-size: 0.78rem;
   font-weight: 400;
@@ -1765,6 +1644,9 @@ table.booking abbr {
 }
 
 .weather-updated {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 0;
   margin-top: 1rem;
 }
 
@@ -2046,10 +1928,10 @@ html.lightbox-open {
   .nav-links,
   .language-links {
     align-items: center;
-    flex-direction: row;
   }
 
   .nav-links {
+    flex-direction: row;
     gap: 0.2rem;
   }
 
@@ -2319,6 +2201,38 @@ html.lightbox-open {
     margin-bottom: 1mm;
   }
 
+  body.trip-print--swimming .swimming-card__related,
+  body.trip-print--restaurants .restaurant-card__related {
+    border-top: 0.5pt solid #d6cec6;
+    margin: 0;
+    padding-top: 0.7mm;
+  }
+
+  body.trip-print--cycling .cycling-route__related strong,
+  body.trip-print--swimming .swimming-card__related strong,
+  body.trip-print--restaurants .restaurant-card__related strong {
+    font-size: 11pt;
+    margin-bottom: 0.3mm;
+  }
+
+  body.trip-print--cycling .cycling-route__related a,
+  body.trip-print--swimming .swimming-card__related a,
+  body.trip-print--restaurants .restaurant-card__related a {
+    color: #292522;
+    font-size: 11pt;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+
+  body.trip-print--cycling .cycling-route__related p,
+  body.trip-print--swimming .swimming-card__related p,
+  body.trip-print--restaurants .restaurant-card__related p {
+    color: #413c38;
+    font-size: 11pt;
+    line-height: 1.3;
+    margin: 0.3mm 0 0;
+  }
+
   body.trip-print--overview .attraction-grid {
     gap: 1.8mm;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2446,23 +2360,7 @@ html.lightbox-open {
   }
 
   body.trip-print--cycling .cycling-route__related strong {
-    font-size: 11pt;
     letter-spacing: 0.04em;
-    margin-bottom: 0.3mm;
-  }
-
-  body.trip-print--cycling .cycling-route__related a {
-    color: #292522;
-    font-size: 11pt;
-    line-height: 1.3;
-    text-decoration: none;
-  }
-
-  body.trip-print--cycling .cycling-route__related p {
-    color: #413c38;
-    font-size: 11pt;
-    line-height: 1.3;
-    margin: 0.3mm 0 0;
   }
 
   body.trip-print--cycling .cycling-route__related p + a {
@@ -2546,31 +2444,6 @@ html.lightbox-open {
     padding-left: 1.2mm;
   }
 
-  body.trip-print--swimming .swimming-card__related {
-    border-top: 0.5pt solid #d6cec6;
-    margin: 0;
-    padding-top: 0.7mm;
-  }
-
-  body.trip-print--swimming .swimming-card__related strong {
-    font-size: 11pt;
-    margin-bottom: 0.3mm;
-  }
-
-  body.trip-print--swimming .swimming-card__related a {
-    color: #292522;
-    font-size: 11pt;
-    line-height: 1.3;
-    text-decoration: none;
-  }
-
-  body.trip-print--swimming .swimming-card__related p {
-    color: #413c38;
-    font-size: 11pt;
-    line-height: 1.3;
-    margin: 0.3mm 0 0;
-  }
-
   body.trip-print--restaurants .section-intro {
     margin-bottom: 2.5mm;
   }
@@ -2630,31 +2503,6 @@ html.lightbox-open {
   body.trip-print--restaurants .restaurant-facts dd {
     color: #413c38;
     padding-left: 1mm;
-  }
-
-  body.trip-print--restaurants .restaurant-card__related {
-    border-top: 0.5pt solid #d6cec6;
-    margin: 0;
-    padding-top: 0.7mm;
-  }
-
-  body.trip-print--restaurants .restaurant-card__related strong {
-    font-size: 11pt;
-    margin-bottom: 0.3mm;
-  }
-
-  body.trip-print--restaurants .restaurant-card__related a {
-    color: #292522;
-    font-size: 11pt;
-    line-height: 1.3;
-    text-decoration: none;
-  }
-
-  body.trip-print--restaurants .restaurant-card__related p {
-    color: #413c38;
-    font-size: 11pt;
-    line-height: 1.3;
-    margin: 0.3mm 0 0;
   }
 
   body.trip-print--detail .attraction-detail {
