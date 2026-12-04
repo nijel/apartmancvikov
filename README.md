@@ -84,9 +84,24 @@ that passed both Compose smoke tests as
 Allow anonymous pulls by making the package public, or authenticate on the
 deployment host.
 
-Use the Compose files from the same commit as the image. Pull the SHA tag to
-obtain its digest, then set `APARTMANCVIKOV_IMAGE` to
-`ghcr.io/nijel/apartmancvikov@sha256:<digest>` in the deployment environment.
+The **Release** workflow runs Sundays at 10:00 UTC. For an on-demand release,
+wait for **Test and publish** to pass for the current `main` commit, then select
+**Actions → Release → Run workflow** on `main`. Each new run can release the
+triggering commit again. GitHub tags use `vYEAR.MONTH.RELEASE` and GHCR tags use
+the same version without `v`. The unpadded month is in UTC and the counter
+starts at zero each month. The newest stable release updates `latest` after
+GitHub publishes it.
+
+If CI has yet to publish the tested SHA image, wait for it to pass and rerun
+the failed release workflow. Rerunning the same workflow run keeps its version,
+commit, and digest once its release plan has been saved. GitHub retains the plan
+for 31 days. If the plan has expired or a tag conflict occurs, inspect the
+partial release before starting a new run.
+
+Use the Compose files from the same commit as the image. Set
+`APARTMANCVIKOV_IMAGE` to the digest-qualified reference in the GitHub release.
+To deploy a specific tested `main` commit, pull its SHA tag and use the digest
+from the pull output in `ghcr.io/nijel/apartmancvikov@sha256:<digest>`.
 Back up the active database before applying migrations. For Compose-managed
 PostgreSQL, run:
 
