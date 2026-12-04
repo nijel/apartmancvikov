@@ -53,7 +53,7 @@ When using a bind mount for SQLite, give that UID write access to `/data`.
 
 ### PostgreSQL and runtime configuration
 
-For PostgreSQL 17 managed by Compose, include `compose.postgresql.yml` after
+For PostgreSQL 19 managed by Compose, include `compose.postgresql.yml` after
 `compose.yml` and set `APARTMANCVIKOV_DB_PASSWORD`. The overlay provisions
 the database and waits for it to be ready before starting migrations. Keep
 using both Compose files for deployment and management commands. For an
@@ -62,6 +62,12 @@ external database, use `compose.yml` alone and set
 `APARTMANCVIKOV_DB_HOST`, `APARTMANCVIKOV_DB_NAME`,
 `APARTMANCVIKOV_DB_USER`, and `APARTMANCVIKOV_DB_PASSWORD`.
 `APARTMANCVIKOV_DB_PORT` defaults to 5432.
+
+The Compose volume mounts at `/var/lib/postgresql`, where the image stores
+each major version in its own directory. If upgrading an existing PostgreSQL 17
+deployment, back up the database and upgrade the cluster with `pg_upgrade`, or
+restore a logical backup into a fresh PostgreSQL 19 volume before starting the
+web service.
 
 Store deployment settings in a protected, untracked `.env` next to the Compose
 files or supply them from the deployment environment. Keep the same
