@@ -146,6 +146,25 @@ class SeoTest(TestCase):  # ruff: ignore[too-many-public-methods]
         self.assertEqual(html.count('fetchpriority="high"'), 1)
         self.assertIn('content="index, follow, max-image-preview:large"', html)
 
+    def test_web_app_manifest_uses_hashed_icon_urls(self):
+        """Localized pages use the same revalidatable manifest with versioned icons."""
+        for language in self.languages:
+            with self.subTest(language=language):
+                self.assertContains(
+                    self.client.get(f"/{language}/"), 'href="/site.webmanifest"'
+                )
+        response = self.client.get("/site.webmanifest")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers["Content-Type"], "application/manifest+json")
+        self.assertIn("no-cache", response.headers["Cache-Control"])
+        self.assertEqual(
+            [icon["src"] for icon in json.loads(response.content)["icons"]],
+            [
+                static("android-chrome-192x192.png"),
+                static("android-chrome-512x512.png"),
+            ],
+        )
+
     def test_practical_stay_information_is_localized(self):
         """Guests can find heating, smoking rules and summer stay terms."""
         expected = {

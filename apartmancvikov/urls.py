@@ -27,6 +27,7 @@ from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
 from django.contrib.sitemaps.views import sitemap
 from django.urls import path
+from django.views.decorators.cache import cache_control
 from django.views.generic import TemplateView
 
 from .sitemaps import AttractionSitemap, StaticViewSitemap
@@ -85,6 +86,16 @@ urlpatterns = i18n_patterns(  # ruff: ignore[collection-literal-concatenation]
     ),
 ) + [
     path("healthz", health, name="health"),
+    path(
+        "site.webmanifest",
+        cache_control(no_cache=True)(
+            TemplateView.as_view(
+                template_name="site.webmanifest",
+                content_type="application/manifest+json",
+            )
+        ),
+        name="web_app_manifest",
+    ),
     path("obsazenost.ics", availability_ics, name="availability_ics"),
     path("robots.txt", robots_txt, name="robots"),
     path("llms.txt", llms_txt, name="llms"),
