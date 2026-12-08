@@ -18,7 +18,7 @@ dependencies = [
   "caldav==3.7.0",
   "Django==6.1.4",
   "granian==2.8.10",
-  "icalendar==7.3.2",
+  "icalendar==7.3.3",
   "psycopg[binary]==3.3.10",
   "qrcode==8.2",
   "weblate-fonts==2026.1"
