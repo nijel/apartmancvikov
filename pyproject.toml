@@ -19,7 +19,7 @@ dependencies = [
   "Django==6.1.4",
   "granian==2.8.10",
   "icalendar==7.3.2",
-  "psycopg[binary]==3.3.9",
+  "psycopg[binary]==3.3.10",
   "qrcode==8.2",
   "weblate-fonts==2026.1"
 ]
