@@ -133,7 +133,7 @@ delivery. Keep the previous deployment and database available so the proxy can
 be switched back during cutover.
 
 Run the same two `exec -T` commands from host cron in the deployment directory.
-Keep the existing calendar sync cadence and refresh weather every 30 minutes.
+Keep the existing calendar and weather sync schedules.
 Once traffic has switched, move scheduling to the new deployment. Monitor
 `/healthz` for HTTP 200 and `ok` followed by a newline. Monitor
 `/obsazenost.ics` separately to check database-backed requests.
@@ -190,7 +190,8 @@ snapshot with:
 Successful synchronization is silent by default. Use `-v 2` to print a success
 confirmation.
 
-Run this command every 30 minutes in production. For example, a cron entry can
-use `*/30 * * * * cd /path/to/apartmancvikov && .venv/bin/python manage.py
-weather_sync`. A failed download leaves the last valid snapshot untouched and
-returns a non-zero status.
+Production refreshes the snapshot every six hours at 04:05, 10:05, 16:05 and
+22:05 UTC. The cron expression is `5 4,10,16,22 * * *` on a scheduler using UTC.
+A failed download leaves the last valid snapshot untouched and returns a
+non-zero status. The website warns when the last successful download is more
+than seven hours old, allowing one hour of grace after a normal refresh window.

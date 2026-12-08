@@ -46,9 +46,7 @@
 
       {% if weather.available %}
         {% if weather.stale %}
-          <p class="weather-warning" role="status">
-            {% translate "Předpověď se nepodařilo nedávno aktualizovat. Zobrazená data jsou starší než dvě hodiny." %}
-          </p>
+          <p class="weather-warning" role="status">{% translate "Zobrazená předpověď může být zastaralá." %}</p>
         {% endif %}
 
         <div class="weather-forecast">

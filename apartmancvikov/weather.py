@@ -28,7 +28,8 @@ YR_FORECAST_URL = (
     "https://www.yr.no/en/forecast/daily-table/2-3077318/Czechia/"
     "Libereck%C3%BD%20kraj/%C4%8Cesk%C3%A1%20L%C3%ADpa%20District/Cvikov"
 )
-WEATHER_STALE_AFTER = timedelta(hours=2)
+# Allow one six-hour ALADIN cycle and an hour of scheduling grace.
+WEATHER_STALE_AFTER = timedelta(hours=7)
 
 # Numeric icon meanings published by ČHMÚ and used by Aladin Online.
 ICON_CONDITION_MAP = {

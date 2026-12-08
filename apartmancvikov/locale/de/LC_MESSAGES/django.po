@@ -3677,9 +3677,9 @@ msgstr "Vorhersage für die nächsten drei Tage"
 msgid "Předpověď pro Cvikov je rozdělená na ráno, poledne, odpoledne a večer, abyste rychle zjistili očekávanou teplotu a srážky."
 msgstr "Die Vorhersage für Cvikov ist in Morgen, Mittag, Nachmittag und Abend unterteilt, damit Sie die erwartete Temperatur und den Niederschlag schnell erkennen."
 
-#: apartmancvikov/templates/weather.html:51
-msgid "Předpověď se nepodařilo nedávno aktualizovat. Zobrazená data jsou starší než dvě hodiny."
-msgstr "Die Vorhersage konnte in letzter Zeit nicht aktualisiert werden. Die angezeigten Daten sind älter als zwei Stunden."
+#: apartmancvikov/templates/weather.html:49
+msgid "Zobrazená předpověď může být zastaralá."
+msgstr "Die angezeigte Vorhersage ist möglicherweise veraltet."
 
 #: apartmancvikov/templates/weather.html:61
 msgid "Část dne"

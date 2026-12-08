@@ -277,9 +277,8 @@ class WeatherForecastTest(TestCase):
     def test_stale_and_expired_forecasts(self):
         """Old downloads are flagged and forecasts without future data expire."""
         now = datetime(2026, 8, 14, 12, 30, tzinfo=UTC)
-        stale = WeatherForecastSnapshot(
+        snapshot = WeatherForecastSnapshot(
             source=WEATHER_SOURCE,
-            fetched_at=now - timedelta(hours=3),
             payload=forecast_payload(
                 forecast_entry(now - timedelta(minutes=30)),
                 forecast_entry(now + timedelta(minutes=30)),
@@ -291,7 +290,14 @@ class WeatherForecastTest(TestCase):
             payload=forecast_payload(forecast_entry(now - timedelta(minutes=1))),
         )
 
-        self.assertTrue(build_weather_forecast(stale, now=now)["stale"])
+        for age, stale in (
+            (timedelta(hours=6), False),
+            (timedelta(hours=7), False),
+            (timedelta(hours=7, seconds=1), True),
+        ):
+            with self.subTest(age=age):
+                snapshot.fetched_at = now - age
+                self.assertIs(build_weather_forecast(snapshot, now=now)["stale"], stale)
         self.assertFalse(build_weather_forecast(expired, now=now)["available"])
 
 
@@ -408,11 +414,11 @@ class WeatherPageTest(TestCase):
     def test_missing_and_stale_snapshots_have_clear_statuses(self):
         """The detail explains stale and unavailable saved forecasts."""
         snapshot = WeatherForecastSnapshot.objects.get(source=WEATHER_SOURCE)
-        snapshot.fetched_at = self.now - timedelta(hours=3)
+        snapshot.fetched_at = self.now - timedelta(hours=8)
         snapshot.save(update_fields=["fetched_at"])
         self.assertContains(
             self.client.get("/cs/pocasi/"),
-            "Zobrazená data jsou starší než dvě hodiny",
+            "Zobrazená předpověď může být zastaralá.",
         )
 
         snapshot.delete()
