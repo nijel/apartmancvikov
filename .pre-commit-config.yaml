@@ -55,7 +55,7 @@ repos:
           - "@biomejs/biome@2.6.10"
         language: node
   - repo: https://github.com/djlint/djLint
-    rev: v1.54.5
+    rev: v1.54.8
     hooks:
       - id: djlint-reformat-django
       - id: djlint-django
