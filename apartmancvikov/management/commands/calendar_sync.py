@@ -30,7 +30,7 @@ def fixup_date(value: date | datetime, *, is_end: bool = False) -> date:
 class Command(BaseCommand):
     help = "refreshes calendar data"
 
-    def handle(self, *args, **options) -> None:  # ruff: ignore[unused-method-argument]
+    def handle(self, *args, **options) -> None:  # ruff: ignore[unused-method-parameter]
         """Fetch CalDav calendar and sync to Booking model."""
         verbosity = int(options["verbosity"])
         existing = {booking.uid: booking for booking in Booking.objects.all()}
