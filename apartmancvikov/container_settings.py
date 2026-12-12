@@ -9,7 +9,7 @@ from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
 
-from .settings import *  # ruff: ignore[undefined-local-with-import-star]
+from .settings import *  # ruff: ignore[star-import]
 from .site_config import CONTACT_EMAIL
 
 DEBUG = False

@@ -89,7 +89,7 @@ class BookingCalendar(HTMLCalendar):
             accessible_label,
         )
 
-    def formatmonthname(self, theyear, themonth, withyear=True):  # ruff: ignore[unused-method-argument, boolean-default-value-positional-argument]
+    def formatmonthname(self, theyear, themonth, withyear=True):  # ruff: ignore[unused-method-parameter, boolean-positional-parameter-default]
         """Return the localized month as the table caption."""
         return format_html("<caption>{} {}</caption>", MONTHS[themonth], theyear)
 

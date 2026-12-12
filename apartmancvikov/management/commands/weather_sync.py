@@ -24,7 +24,7 @@ USER_AGENT = "ApartmanCvikov/1.0 (+https://apartmancvikov.cz/)"
 class Command(BaseCommand):
     help = "refreshes the ČHMÚ ALADIN weather forecast"
 
-    def handle(self, *args, **options) -> None:  # ruff: ignore[unused-method-argument]
+    def handle(self, *args, **options) -> None:  # ruff: ignore[unused-method-parameter]
         """Download, validate, and save the latest ALADIN forecast."""
         request = Request(  # ruff: ignore[suspicious-url-open-usage]
             WEATHER_DATA_URL,
